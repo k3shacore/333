@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Редлайн: журнал о скорости, которую видно</title>
+  <meta name="description" content="Интерактивная автомобильная галерея: кадры, коллекция классов и архив с поиском.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Unbounded:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Шапка: прозрачная над главным экраном, стеклянная после прокрутки -->
+  <header class="bar" id="bar">
+    <a class="logo" href="#top">Редлайн</a>
+    <nav class="nav" id="nav" aria-label="Разделы сайта">
+      <a href="#gallery">Галерея</a>
+      <a href="#collection">Коллекция</a>
+      <a href="#archive">Архив</a>
+    </nav>
+    <div class="tools">
+      <button class="theme" id="themeBtn" type="button"><i class="dot"></i><span></span></button>
+      <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav"><b></b><b></b></button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Главный экран -->
+    <section class="hero">
+      <div class="hero-media"><img class="hero-img" alt="Автомобиль на главном экране"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-side"><img alt="Автомобиль крупным планом"></div>
+      <h1 class="hero-title" aria-label="Редлайн"><span>Ред</span><span>лайн</span></h1>
+      <div class="redline"></div>
+      <p class="hero-lead">Журнал о машинах, на которые оборачиваются даже те, кто не разбирается в моторах.</p>
+      <a class="go" href="#gallery">В галерею</a>
+    </section>
+
+    <!-- Галерея: неравномерная мозаика -->
+    <section class="sec" id="gallery">
+      <div class="sec-head reveal">
+        <h2>Кадры с трассы</h2>
+        <p>Шесть снимков. Нажмите на любой, чтобы открыть его на весь экран и листать стрелками.</p>
+      </div>
+      <div class="mosaic" id="mosaic"></div>
+    </section>
+
+    <!-- Коллекция: горизонтальная лента переворачивающихся карточек -->
+    <section class="sec sec-alt" id="collection">
+      <div class="sec-head reveal">
+        <h2>Пять характеров</h2>
+        <p>Переверните карточку, чтобы узнать, чем живёт класс. Значения типичные для класса, не для конкретной модели.</p>
+      </div>
+      <div class="track" id="track" tabindex="0" aria-label="Лента карточек, прокручивается по горизонтали"></div>
+      <div class="arrows">
+        <button type="button" class="arrow" id="trackPrev" aria-label="Назад"></button>
+        <button type="button" class="arrow next" id="trackNext" aria-label="Вперёд"></button>
+      </div>
+    </section>
+
+    <!-- Архив: поиск, категории, счётчик просмотров -->
+    <section class="sec" id="archive">
+      <div class="sec-head reveal">
+        <h2>Архив</h2>
+        <p>Введите слово или выберите тему. Счётчик считает, сколько кадров вы уже открыли.</p>
+      </div>
+      <div class="deck reveal">
+        <div class="ctrl">
+          <label class="search">
+            <span class="sr">Поиск по архиву</span>
+            <input id="q" type="search" placeholder="Например: ночь, хром, трасса" autocomplete="off">
+          </label>
+          <div class="chips" id="chips" role="group" aria-label="Категории"></div>
+          <p class="found" id="found" aria-live="polite"></p>
+        </div>
+        <div class="meter" aria-live="polite">
+          <svg viewBox="0 0 120 70" aria-hidden="true">
+            <path class="m-bg" d="M10 62 A50 50 0 0 1 110 62" pathLength="100"/>
+            <path class="m-fg" id="tachFg" d="M10 62 A50 50 0 0 1 110 62" pathLength="100"/>
+          </svg>
+          <p><strong id="viewedN">0</strong> из <span id="viewedT">0</span></p>
+          <p class="m-note">кадров просмотрено</p>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden>
+        <p>Ничего не найдено. Измените запрос или сбросьте фильтры.</p>
+        <button type="button" class="btn" id="reset">Сбросить фильтры</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Редлайн. Фотографии подгружаются случайным образом с image.msar.me.</p>
+    <a href="#top">Наверх</a>
+  </footer>
+
+  <!-- Полноэкранный просмотр -->
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Просмотр фотографии" aria-hidden="true">
+    <div class="lb-top">
+      <span id="lbPos"></span>
+      <div>
+        <button type="button" id="lbFs">На весь экран</button>
+        <button type="button" id="lbClose">Закрыть</button>
+      </div>
+    </div>
+    <button type="button" class="lb-nav prev" id="lbPrev" aria-label="Предыдущее фото"></button>
+    <figure>
+      <img id="lbImg" alt="">
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+    <button type="button" class="lb-nav next" id="lbNext" aria-label="Следующее фото"></button>
+    <p class="lb-fail">Фото не загрузилось. Закройте окно и нажмите на кадр ещё раз.</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
